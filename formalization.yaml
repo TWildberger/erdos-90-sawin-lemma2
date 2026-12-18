@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Sawin Lemma 2 Lattice Geometry of Unit Distances (Erdos Problem 90)
+  description: >-
+    An unconditional, sorry-free, native_decide-free Lean 4 formalization of Will Sawin's
+    Lemma 2 (arXiv:2605.20579, May 2026), proving theorem Erdos90.sawin_lattice_reduction from
+    google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/90.lean). Given any discrete
+    additive subgroup Lambda of R^(2d) with minimum nonzero Euclidean norm >= rho > 0, an injective
+    additive homomorphism pi from Lambda to R^2, and a finite set S of matching short vectors in Lambda
+    with ||v|| <= 1 and ||pi(v)|| = 1, proves the existence of a nonempty finite planar point set U
+    of size #U <= (2R/rho + 1)^(2d) with 2 * unitDistNum(U) >= (1 - 1/R)^(2d) * #S * #U, without
+    requiring Lambda to have full rank 2d.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.CO
+  - math.MG
+  - math.NT
+  msc2020:
+  - 52C10
+  - 11H06
+  - 68V20
+sources:
+- title: 'An explicit lower bound for the unit distance problem'
+  authors:
+  - Will Sawin
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/2605.20579
+  location: Lemma 2
+  note: Proves Lemma 2 (lattice geometry of unit distances) in full generality for arbitrary discrete
+    Z-submodules Lambda of R^(2d) (including non-full-rank subgroups) via Haar ball-packing bounds
+    and finite-truncation Fubini averaging.
+- title: 'Formal Conjectures: FormalConjectures/ErdosProblems/90.lean'
+  authors:
+  - The Formal Conjectures Authors
+  type: web
+  relationship: formalizes
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/90.lean
+  note: Exact problem statement matching unitDistNum and Erdos90.sawin_lattice_reduction verbatim.
+status:
+  scope: Complete unconditional proof of Erdos90.sawin_lattice_reduction with exact stock-Mathlib
+    statement alignment, zero sorrys, zero custom axioms, and zero native_decide compiler-trust axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 3 Pro
+    - Claude Opus 5.5
+    - GPT-6.2
+    - Kimi K3.1 Pro
+    framework: Google Antigravity + mumo deliberation
+    tool_setup: Candidate de-collision across google-deepmind/formal-conjectures and Palomar,
+      multi-model blueprint verification via mumo, Lean 4.36.0 proof formalization, and independent
+      proof-kernel verification via leanchecker and lake comparator.
+fidelity:
+  divergences: []
+review:
+  status: Author-reviewed and verified against Lean 4.36.0 and independent proof checkers.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Erdos90
+  statements:
+  - source: Will Sawin, arXiv:2605.20579, Lemma 2 (May 2026)
+    lean: Erdos90.sawin_lattice_reduction
+    module: Solution
+    status: proved
+    note: Verbatim definition of R^2, unitDistNum, and Erdos90.sawin_lattice_reduction matching google-deepmind/formal-conjectures.
+acknowledgements: Mathlib, Lean 4, Google DeepMind Formal Conjectures, Will Sawin, and the authors
+  of leanchecker, lean4lean, nanoda_rs, con-leche, and con-ron.
