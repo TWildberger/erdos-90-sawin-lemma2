@@ -1,5 +1,7 @@
 # Sawin's Lemma 2 — Lattice Geometry of Unit Distances (`Erdos90.sawin_lattice_reduction`)
 
+[![Palomar Registry](https://img.shields.io/badge/Palomar_Registry-PALOMAR--2026--12--20--000032-blue)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000032&version=1)
+
 **Author:** Tyler Wildberger  
 **License:** Apache-2.0  
 **Toolchain:** `leanprover/lean4:v4.36.0` · Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
